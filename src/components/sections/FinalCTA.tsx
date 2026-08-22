@@ -1,0 +1,65 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import styles from "./FinalCTA.module.css";
+import clsx from "clsx";
+
+export default function FinalCTA() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!sectionRef.current || !contentRef.current || !bgRef.current) return;
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 60%",
+      }
+    });
+
+    tl.to(bgRef.current, {
+      scale: 1,
+      opacity: 0.15,
+      duration: 2,
+      ease: "power2.out"
+    }, 0);
+
+    tl.to(contentRef.current.children, {
+      y: 0,
+      opacity: 1,
+      stagger: 0.2,
+      duration: 1,
+      ease: "power2.out"
+    }, 0.2);
+
+  }, { scope: sectionRef });
+
+  return (
+    <section ref={sectionRef} className={clsx("theme-dark", styles.ctaSection)} id="cta">
+      <div ref={bgRef} className={styles.bgVisual} />
+      
+      <div ref={contentRef} className={styles.content}>
+        <div className={styles.label}>YOUR NEXT MOVE STARTS HERE.</div>
+        
+        <h2 className={styles.headline}>
+          <span>FIND THE</span>
+          <span>RIGHT FLOW.</span>
+        </h2>
+        
+        <p className={styles.subheadline}>
+          Whether you're building your next career move or your next team, HireFlow helps bring the right signals together.
+        </p>
+        
+        <div className={styles.actions}>
+          <button className={styles.primaryBtn}>Explore Opportunities</button>
+          <button className={styles.secondaryBtn}>For Recruiters</button>
+        </div>
+      </div>
+    </section>
+  );
+}

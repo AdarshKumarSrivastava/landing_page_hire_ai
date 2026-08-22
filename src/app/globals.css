@@ -1,0 +1,139 @@
+:root {
+  /* HireFlow Design System: Teal + Cream */
+  
+  /* Core Colors */
+  --hf-teal: #114B53;
+  --hf-teal-dark: #092B30;
+  --hf-cream: #F4F0E6;
+  --hf-white: #FFFFFF;
+  --hf-signal: #F28C7D; /* Peach/coral */
+  
+  /* Semantic Colors */
+  --hf-border: rgba(17, 75, 83, 0.1);
+  --hf-border-light: rgba(244, 240, 230, 0.15);
+  --hf-muted: rgba(17, 75, 83, 0.6);
+  --hf-muted-light: rgba(244, 240, 230, 0.6);
+  
+  /* Theming (Default: Cream) */
+  --background: var(--hf-cream);
+  --foreground: var(--hf-teal);
+  --surface: var(--hf-white);
+  --border-color: var(--hf-border);
+  --text-muted: var(--hf-muted);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-2xl: 12rem;
+  
+  /* Typography - Fluid */
+  --text-micro: 0.75rem; /* 12px */
+  --text-label: 0.875rem; /* 14px */
+  --text-ui: 1rem; /* 16px */
+  --text-body: clamp(1.125rem, 1.5vw, 1.375rem); /* 18px - 22px */
+  --text-h3: clamp(2rem, 4vw, 3.5rem);
+  --text-h2: clamp(3rem, 6vw, 6.25rem); /* 48px - 100px */
+  --text-h1: clamp(4rem, 8vw, 9.375rem); /* 64px - 150px */
+}
+
+/* Dark Theme overrides */
+.theme-dark {
+  --background: var(--hf-teal);
+  --foreground: var(--hf-cream);
+  --surface: var(--hf-teal-dark);
+  --border-color: var(--hf-border-light);
+  --text-muted: var(--hf-muted-light);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Typography styles */
+.font-editorial {
+  font-family: var(--font-instrument-serif), serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.font-sans {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Utility Layouts */
+.container {
+  width: 100%;
+  max-width: 1920px;
+  padding: 0 5vw;
+  margin: 0 auto;
+}
+
+/* Remove default Next.js focus outlines when clicking, keep for keyboard */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Lenis hiding scrollbar for aesthetic purposes */
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* Fluid spacing utilities */
+.pt-section { padding-top: var(--space-xl); }
+.pb-section { padding-bottom: var(--space-xl); }
+.py-section { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+@media (min-width: 1024px) {
+  .pt-section { padding-top: var(--space-2xl); }
+  .pb-section { padding-bottom: var(--space-2xl); }
+  .py-section { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+}

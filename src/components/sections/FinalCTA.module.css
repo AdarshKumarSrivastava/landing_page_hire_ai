@@ -1,0 +1,101 @@
+.ctaSection {
+  background-color: var(--hf-teal);
+  color: var(--hf-cream);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaSection {
+  --background: var(--hf-teal);
+}
+
+.content {
+  max-width: 1000px;
+  position: relative;
+  z-index: 10;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.label {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hf-muted-light);
+  margin-bottom: var(--space-md);
+  opacity: 0; /* JS will animate */
+  transform: translateY(20px);
+}
+
+.headline {
+  font-family: var(--font-instrument-serif);
+  font-size: var(--text-h1);
+  line-height: 1;
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.headline span {
+  display: block;
+}
+
+.subheadline {
+  font-size: var(--text-body);
+  color: var(--hf-muted-light);
+  max-width: 600px;
+  margin: 0 auto var(--space-lg);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.primaryBtn {
+  background-color: var(--hf-cream);
+  color: var(--hf-teal);
+  padding: 1.25rem 2.5rem;
+  border-radius: 100px;
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  color: var(--hf-cream);
+  padding: 1.25rem 2.5rem;
+  border-radius: 100px;
+  font-weight: 500;
+  border: 1px solid var(--hf-border-light);
+  transition: background-color 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background-color: rgba(244, 240, 230, 0.1);
+}
+
+/* Background visual */
+.bgVisual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.1;
+  background-image: radial-gradient(circle at center, var(--hf-cream) 0%, transparent 70%);
+  transform: scale(0.5); /* Animate this */
+}

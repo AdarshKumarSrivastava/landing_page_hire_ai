@@ -1,0 +1,153 @@
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--space-xl);
+}
+
+.heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .heroContainer {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.label {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hf-muted);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.signalDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--hf-signal);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(242, 140, 125, 0.5);
+}
+
+.headline {
+  font-size: var(--text-h1);
+  color: var(--hf-teal);
+  margin-bottom: var(--space-md);
+  margin-left: -0.05em; /* Optical alignment for large serif */
+}
+
+.headline span {
+  display: block;
+}
+
+.description {
+  font-size: var(--text-body);
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  background-color: var(--hf-teal);
+  color: var(--hf-cream);
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  color: var(--hf-teal);
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  font-weight: 500;
+  border: 1px solid var(--hf-border);
+  transition: background-color 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background-color: rgba(17, 75, 83, 0.05);
+}
+
+/* Image Side */
+.imageWrapper {
+  position: relative;
+  height: 60vh;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  transform-origin: center right;
+}
+
+@media (min-width: 1024px) {
+  .imageWrapper {
+    height: 80vh;
+    border-radius: 24px 0 0 24px;
+    margin-right: calc(-1 * var(--spacing-container)); /* Bleed right edge */
+  }
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1); /* Prep for parallax */
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--hf-cream) 0%, transparent 20%);
+}
+
+@media (min-width: 1024px) {
+  .imageOverlay {
+    background: linear-gradient(to right, var(--hf-cream) 0%, transparent 15%);
+  }
+}
+
+/* Signal Line linking hero to next section */
+.signalLineContainer {
+  position: absolute;
+  bottom: 0;
+  left: calc(5vw + 3px); /* Align with the label dot */
+  width: 1px;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, var(--hf-signal));
+  z-index: 0;
+  opacity: 0.5;
+}

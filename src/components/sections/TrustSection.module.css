@@ -1,0 +1,38 @@
+.trustSection {
+  background-color: var(--hf-white);
+  color: var(--hf-teal);
+  padding: var(--space-xl) 0;
+  text-align: center;
+  border-top: 1px solid var(--hf-border);
+}
+
+.label {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.audienceList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-instrument-serif);
+  font-size: var(--text-h3);
+  color: var(--hf-teal);
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .audienceList {
+    gap: var(--space-xl);
+  }
+}
+
+.audienceItem {
+  white-space: nowrap;
+}

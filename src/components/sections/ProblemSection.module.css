@@ -1,0 +1,79 @@
+.problemSection {
+  position: relative;
+  min-height: 120vh; /* Extra height for scrolling effect */
+  background-color: var(--hf-cream);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.centerContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.headline {
+  font-size: var(--text-h2);
+  color: var(--hf-teal);
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+  opacity: 0; /* JS will animate */
+  transform: translateY(20px);
+}
+
+.headline span {
+  display: block;
+}
+
+.subheadline {
+  font-size: var(--text-body);
+  color: var(--hf-muted);
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0; /* JS will animate */
+  transform: translateY(20px);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Floating Fragments Container */
+.fragmentsContainer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fragment {
+  position: absolute;
+  padding: 0.5rem 1rem;
+  background-color: var(--hf-white);
+  border: 1px solid var(--hf-border);
+  border-radius: 100px;
+  font-size: var(--text-label);
+  color: var(--hf-teal);
+  font-family: var(--font-geist-sans);
+  box-shadow: 0 4px 20px rgba(17, 75, 83, 0.05);
+  opacity: 0;
+}
+
+/* Hardcode starting positions for a few fragments to distribute them */
+.frag1 { top: 15%; left: 10%; }
+.frag2 { top: 25%; right: 15%; }
+.frag3 { top: 60%; left: 5%; }
+.frag4 { top: 70%; right: 10%; }
+.frag5 { top: 85%; left: 20%; }
+.frag6 { top: 10%; left: 40%; }
+.frag7 { top: 80%; right: 30%; }
+.frag8 { top: 40%; left: 15%; }
+.frag9 { top: 50%; right: 5%; }
+.frag10 { top: 90%; left: 50%; }
+
+.signalAccent {
+  color: var(--hf-signal);
+  font-weight: 500;
+}

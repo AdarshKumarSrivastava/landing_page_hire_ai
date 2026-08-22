@@ -1,0 +1,120 @@
+.processSection {
+  background-color: var(--hf-cream);
+  color: var(--hf-teal);
+  position: relative;
+  /* 400vh for horizontal scrolling space */
+  height: 400vh;
+}
+
+.stickyContainer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.horizontalTrack {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 10vw;
+  padding-right: 50vw; /* padding for the end of scrolling */
+}
+
+/* Base line connecting steps */
+.timelineLine {
+  position: absolute;
+  top: 50%;
+  left: 10vw;
+  width: 400vw; /* Very wide base line */
+  height: 1px;
+  background-color: var(--hf-border);
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.timelineProgress {
+  position: absolute;
+  top: 50%;
+  left: 10vw;
+  width: 0; /* GSAP will animate this */
+  height: 2px;
+  background-color: var(--hf-signal);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.step {
+  position: relative;
+  z-index: 2;
+  width: 350px;
+  flex-shrink: 0;
+  margin-right: 15vw;
+}
+
+.stepNum {
+  font-family: var(--font-instrument-serif);
+  font-size: var(--text-h3);
+  color: var(--hf-muted);
+  margin-bottom: var(--space-sm);
+  transition: color 0.3s ease;
+}
+
+.stepDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--hf-white);
+  border: 2px solid var(--hf-border);
+  margin-bottom: var(--space-md);
+  transition: all 0.3s ease;
+  transform: translateY(8px); /* align exactly with the timeline line */
+}
+
+.stepContent {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+  padding-right: 2rem;
+}
+
+.stepTitle {
+  font-size: var(--text-ui);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.stepDesc {
+  font-size: var(--text-body);
+  color: var(--hf-muted);
+}
+
+/* Active State */
+.step.active .stepNum {
+  color: var(--hf-signal);
+}
+
+.step.active .stepDot {
+  background-color: var(--hf-signal);
+  border-color: var(--hf-signal);
+  box-shadow: 0 0 15px rgba(242, 140, 125, 0.4);
+}
+
+.step.active .stepContent {
+  opacity: 1;
+}
+
+.header {
+  position: absolute;
+  top: var(--space-lg);
+  left: 5vw;
+  font-family: var(--font-instrument-serif);
+  font-size: var(--text-h3);
+  color: var(--hf-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

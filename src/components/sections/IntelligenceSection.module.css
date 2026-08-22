@@ -1,0 +1,89 @@
+.intelligenceSection {
+  background-color: var(--hf-teal-dark);
+  color: var(--hf-cream);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.intelligenceSection {
+  --background: var(--hf-teal-dark);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.textContent {
+  max-width: 500px;
+}
+
+.headline {
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+}
+
+.headline span {
+  display: block;
+}
+
+.subheadline {
+  font-size: var(--text-body);
+  color: var(--hf-muted-light);
+  line-height: 1.6;
+}
+
+/* Abstract Visualization */
+.visualArea {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.node {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--hf-border-light);
+  margin: auto;
+  transition: background-color 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* The connected path */
+.node.active {
+  background-color: var(--hf-signal);
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(242, 140, 125, 0.5);
+}
+
+.connectionLine {
+  position: absolute;
+  background-color: var(--hf-signal);
+  transform-origin: left center;
+  opacity: 0;
+  height: 1px;
+  z-index: 0;
+}

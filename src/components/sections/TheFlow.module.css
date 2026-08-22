@@ -1,0 +1,141 @@
+.flowSection {
+  background-color: var(--hf-teal-dark);
+  color: var(--hf-cream);
+  min-height: 150vh; /* space for scrolling */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure this section gets the dark theme tokens for Navbar context */
+.flowSection {
+  --background: var(--hf-teal-dark);
+}
+
+.intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-bottom: var(--space-xl);
+}
+
+.headline {
+  font-size: var(--text-h2);
+  margin-bottom: var(--space-md);
+  color: var(--hf-cream);
+}
+
+.subheadline {
+  font-size: var(--text-body);
+  color: var(--hf-muted-light);
+  font-family: var(--font-geist-sans);
+}
+
+.flowContainer {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-lg) 0;
+}
+
+.flowTrack {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  bottom: 0;
+  width: 2px;
+  background-color: rgba(244, 240, 230, 0.1);
+}
+
+@media (min-width: 768px) {
+  .flowTrack {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.flowProgress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%; /* GSAP will animate */
+  background-color: var(--hf-signal);
+  box-shadow: 0 0 15px rgba(242, 140, 125, 0.5);
+}
+
+.signalNode {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 12px;
+  height: 12px;
+  background-color: var(--hf-white);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--hf-signal);
+}
+
+.stageList {
+  display: flex;
+  flex-direction: column;
+  gap: 15vh; /* spread them out */
+  position: relative;
+  z-index: 2;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding-left: 100px;
+  opacity: 0.3; /* Default unlit state */
+  transition: opacity 0.5s ease;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .stage {
+    width: 50%;
+    padding-left: 0;
+  }
+  .stage:nth-child(odd) {
+    padding-right: 80px;
+    text-align: right;
+    align-items: flex-end;
+  }
+  .stage:nth-child(even) {
+    align-self: flex-end;
+    padding-left: 80px;
+    align-items: flex-start;
+  }
+}
+
+.stageNumber {
+  font-family: var(--font-instrument-serif);
+  font-size: var(--text-h3);
+  color: var(--hf-signal);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stageTitle {
+  font-size: var(--text-h3);
+  font-family: var(--font-instrument-serif);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stageDesc {
+  font-size: var(--text-ui);
+  color: var(--hf-muted-light);
+  max-width: 300px;
+}
+
+/* Active state triggered by GSAP */
+.stage.active {
+  opacity: 1;
+}
+
+.stage.active .stageNumber {
+  text-shadow: 0 0 20px rgba(242, 140, 125, 0.3);
+}
