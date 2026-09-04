@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./IntelligenceSection.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function IntelligenceSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);

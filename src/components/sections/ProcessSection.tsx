@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ProcessSection.module.css";
-import clsx from "clsx";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   { num: "01", title: "DISCOVER", desc: "Find meaningful signals." },

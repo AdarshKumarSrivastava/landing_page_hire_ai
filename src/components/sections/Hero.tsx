@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./Hero.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -65,7 +67,7 @@ export default function Hero() {
           <h1 className={clsx(styles.headline, "font-editorial")}>
             <span>THE RIGHT</span>
             <span>OPPORTUNITY</span>
-            <span>SHOULDN'T BE</span>
+            <span>SHOULDN&apos;T BE</span>
             <span>HARD TO FIND.</span>
           </h1>
           

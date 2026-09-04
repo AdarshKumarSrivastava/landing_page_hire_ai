@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./CandidateSection.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const signals = [
   { id: "s1", label: "EXPERIENCE", class: styles.s1, x: 20, y: 10 },
   { id: "s2", label: "SKILLS", class: styles.s2, x: 85, y: 20 },

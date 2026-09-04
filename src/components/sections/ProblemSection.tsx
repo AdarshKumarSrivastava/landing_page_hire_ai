@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ProblemSection.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const candidateFragments = [
   "React", "Product", "AI", "8 years", "Leadership", "Remote", "Senior"
 ];

@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./RecruiterSection.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const stages = ["JOB", "REQUIREMENTS", "TALENT SIGNALS", "SHORTLIST", "ENGAGEMENT", "INTERVIEW", "HIRE"];
 
 const candidates = [

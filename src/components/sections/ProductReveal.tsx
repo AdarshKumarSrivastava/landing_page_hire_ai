@@ -55,7 +55,7 @@ export default function ProductReveal() {
             <h2 className={styles.title}>Open positions</h2>
             
             <p className={styles.description}>
-              Apply once — AI screening and interviews take it from there. Every step names who it's waiting on and when it closes.
+              Apply once — AI screening and interviews take it from there. Every step names who it&apos;s waiting on and when it closes.
             </p>
 
             <div className={styles.features}>

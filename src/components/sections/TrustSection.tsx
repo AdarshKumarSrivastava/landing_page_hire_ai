@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./TrustSection.module.css";
-import clsx from "clsx";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const audiences = [
   "CANDIDATES",

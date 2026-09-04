@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ProductExperience.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const states = [
   "01 DISCOVER",
   "02 SHORTLIST",

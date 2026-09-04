@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./TheFlow.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const stages = [
   {
     num: "01",
@@ -57,7 +59,7 @@ export default function TheFlow() {
     });
 
     // Light up each stage as the line passes it
-    stagesRef.current.forEach((stage, index) => {
+    stagesRef.current.forEach((stage) => {
       if (!stage) return;
       
       ScrollTrigger.create({

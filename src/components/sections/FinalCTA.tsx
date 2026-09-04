@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./FinalCTA.module.css";
 import clsx from "clsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -52,7 +54,7 @@ export default function FinalCTA() {
         </h2>
         
         <p className={styles.subheadline}>
-          Whether you're building your next career move or your next team, HireFlow helps bring the right signals together.
+          Whether you&apos;re building your next career move or your next team, HireFlow helps bring the right signals together.
         </p>
         
         <div className={styles.actions}>
