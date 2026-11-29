@@ -64,29 +64,45 @@
 }
 
 .primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--hf-cream);
   color: var(--hf-teal);
   padding: 1.25rem 2.5rem;
   border-radius: 100px;
   font-weight: 500;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .primaryBtn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.primaryBtn:active {
+  transform: translateY(0);
 }
 
 .secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--hf-cream);
   padding: 1.25rem 2.5rem;
   border-radius: 100px;
   font-weight: 500;
   border: 1px solid var(--hf-border-light);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .secondaryBtn:hover {
   background-color: rgba(244, 240, 230, 0.1);
+  transform: translateY(-2px);
+}
+
+.secondaryBtn:active {
+  transform: translateY(0);
 }
 
 /* Background visual */
