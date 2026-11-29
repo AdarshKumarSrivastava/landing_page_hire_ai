@@ -8,8 +8,8 @@ export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Disable on mobile/touch devices
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    // Disable on mobile/touch devices or environments where fine pointer is absent
+    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
       if (cursorRef.current) cursorRef.current.style.display = "none";
       return;
     }
@@ -26,37 +26,24 @@ export default function CustomCursor() {
       yTo(e.clientY);
     };
 
-    const handleHoverEnter = () => {
-      gsap.to(cursor, { scale: 2, duration: 0.3, ease: "power2.out", opacity: 0.5 });
-    };
-    
-    const handleHoverLeave = () => {
-      gsap.to(cursor, { scale: 1, duration: 0.3, ease: "power2.out", opacity: 1 });
+    // Event delegation for interactive elements (supports dynamic DOM without leaking listeners)
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, input, select, textarea, [data-interactive]")) {
+        gsap.to(cursor, { scale: 2.2, duration: 0.3, ease: "power2.out", opacity: 0.5 });
+      } else {
+        gsap.to(cursor, { scale: 1, duration: 0.3, ease: "power2.out", opacity: 1 });
+      }
     };
 
-    window.addEventListener("mousemove", moveCursor);
-    
-    // Attach event listeners to all interactive elements
-    const interactiveSelectors = "a, button, input, [data-interactive]";
-    const interactiveElements = document.querySelectorAll(interactiveSelectors);
-    
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", handleHoverEnter);
-      el.addEventListener("mouseleave", handleHoverLeave);
-    });
+    window.addEventListener("mousemove", moveCursor, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
 
-    // Handle dynamically added elements via MutationObserver if necessary, 
-    // but for a landing page, applying to the root or listening via delegation is often cleaner.
-    // For simplicity, we just use hover states where possible or apply standard scaling.
-    
     return () => {
       window.removeEventListener("mousemove", moveCursor);
-      interactiveElements.forEach((el) => {
-        el.removeEventListener("mouseenter", handleHoverEnter);
-        el.removeEventListener("mouseleave", handleHoverLeave);
-      });
+      window.removeEventListener("mouseover", handleMouseOver);
     };
   }, []);
 
-  return <div ref={cursorRef} className={styles.cursor} />;
+  return <div ref={cursorRef} className={styles.cursor} aria-hidden="true" />;
 }

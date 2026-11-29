@@ -8,6 +8,8 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%); /* Start centered on the mouse position */
-  mix-blend-mode: difference; /* For a premium cinematic effect over dark/light images */
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  will-change: transform;
+  transition: opacity 0.2s ease;
 }
