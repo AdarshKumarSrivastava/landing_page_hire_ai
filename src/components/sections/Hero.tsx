@@ -2,9 +2,11 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ROUTES } from "@/lib/routes";
 import styles from "./Hero.module.css";
 import clsx from "clsx";
 
@@ -76,12 +78,12 @@ export default function Hero() {
           </p>
           
           <div className={styles.actions}>
-            <a href="#opportunities" className={styles.primaryBtn}>
+            <Link href={ROUTES.OPPORTUNITIES} className={styles.primaryBtn}>
               Find Your Next Move
-            </a>
-            <a href="#how-it-works" className={styles.secondaryBtn}>
+            </Link>
+            <Link href={ROUTES.HOW_IT_WORKS} className={styles.secondaryBtn}>
               See How It Works
-            </a>
+            </Link>
           </div>
         </div>
 

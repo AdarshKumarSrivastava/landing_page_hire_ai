@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 import styles from "./Footer.module.css";
 import clsx from "clsx";
 
@@ -10,7 +11,7 @@ export default function Footer() {
       <div className={clsx("container", styles.container)}>
         
         <div>
-          <Link href="#home" className={styles.brand}>
+          <Link href={ROUTES.HOME} className={styles.brand}>
             <span className={styles.dot} />
             HireFlow AI
           </Link>
@@ -20,13 +21,13 @@ export default function Footer() {
         </div>
 
         <div className={styles.links}>
-          <Link href="#opportunities" className={styles.link}>Opportunities</Link>
-          <Link href="#candidates" className={styles.link}>Candidates</Link>
-          <Link href="#recruiters" className={styles.link}>Recruiters</Link>
-          <Link href="#how-it-works" className={styles.link}>How It Works</Link>
-          <Link href="#privacy" className={styles.link}>Privacy</Link>
-          <Link href="#terms" className={styles.link}>Terms</Link>
-          <Link href="#contact" className={styles.link}>Contact</Link>
+          <Link href={ROUTES.OPPORTUNITIES} className={styles.link}>Opportunities</Link>
+          <Link href={ROUTES.CANDIDATES} className={styles.link}>Candidates</Link>
+          <Link href={ROUTES.RECRUITERS} className={styles.link}>Recruiters</Link>
+          <Link href={ROUTES.HOW_IT_WORKS} className={styles.link}>How It Works</Link>
+          <Link href={ROUTES.PRIVACY} className={styles.link}>Privacy</Link>
+          <Link href={ROUTES.TERMS} className={styles.link}>Terms</Link>
+          <Link href={ROUTES.CONTACT} className={styles.link}>Contact</Link>
         </div>
 
       </div>

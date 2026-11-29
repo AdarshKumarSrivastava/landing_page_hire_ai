@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ROUTES } from "@/lib/routes";
 import styles from "./FinalCTA.module.css";
 import clsx from "clsx";
 
@@ -58,8 +60,12 @@ export default function FinalCTA() {
         </p>
         
         <div className={styles.actions}>
-          <button className={styles.primaryBtn}>Explore Opportunities</button>
-          <button className={styles.secondaryBtn}>For Recruiters</button>
+          <Link href={ROUTES.OPPORTUNITIES} className={styles.primaryBtn}>
+            Explore Opportunities
+          </Link>
+          <Link href={ROUTES.RECRUITERS} className={styles.secondaryBtn}>
+            For Recruiters
+          </Link>
         </div>
       </div>
     </section>

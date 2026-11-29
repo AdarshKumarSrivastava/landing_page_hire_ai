@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 import styles from "./Navbar.module.css";
 import clsx from "clsx";
 
@@ -32,28 +33,28 @@ export default function Navbar() {
 
   return (
     <nav className={clsx(styles.navbar, theme === "cream" ? styles.themeCream : styles.themeTeal)}>
-      <Link href="#home" className={styles.logo}>
+      <Link href={ROUTES.HOME} className={styles.logo}>
         HireFlow AI <span className={styles.logoDot} />
       </Link>
 
       <div className={styles.links}>
-        <Link href="#opportunities" className={styles.link}>
+        <Link href={ROUTES.OPPORTUNITIES} className={styles.link}>
           Opportunities
         </Link>
-        <Link href="#candidates" className={styles.link}>
+        <Link href={ROUTES.CANDIDATES} className={styles.link}>
           For Candidates
         </Link>
-        <Link href="#recruiters" className={styles.link}>
+        <Link href={ROUTES.RECRUITERS} className={styles.link}>
           For Recruiters
         </Link>
-        <Link href="#how-it-works" className={styles.link}>
+        <Link href={ROUTES.HOW_IT_WORKS} className={styles.link}>
           How It Works
         </Link>
       </div>
 
-      <a href="#opportunities" className={styles.cta}>
+      <Link href={ROUTES.OPPORTUNITIES} className={styles.cta}>
         Explore Opportunities
-      </a>
+      </Link>
     </nav>
   );
 }
