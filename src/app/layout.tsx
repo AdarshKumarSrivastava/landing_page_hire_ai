@@ -71,6 +71,37 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hireflow.ai/#organization",
+      name: "HireFlow AI",
+      url: "https://hireflow.ai",
+      logo: "https://hireflow.ai/logo.png",
+      sameAs: [
+        "https://twitter.com/hireflowai",
+        "https://linkedin.com/company/hireflow-ai",
+      ],
+      description: "AI-powered career matching and recruitment platform.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hireflow.ai/#software",
+      name: "HireFlow AI Platform",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description: "Intelligent hiring platform matching top engineering and product talent with leading companies.",
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -78,6 +109,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body>
         <a href="#main-content" className="skip-to-content">
           Skip to main content
