@@ -10,6 +10,7 @@ import ProcessSection from "@/components/sections/ProcessSection";
 import HumanMachineSection from "@/components/sections/HumanMachineSection";
 import ProductExperience from "@/components/sections/ProductExperience";
 import TrustSection from "@/components/sections/TrustSection";
+import FAQSection from "@/components/sections/FAQSection";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
 
@@ -28,6 +29,7 @@ export default function Home() {
       <HumanMachineSection />
       <ProductExperience />
       <TrustSection />
+      <FAQSection />
       <FinalCTA />
       <Footer />
     </main>

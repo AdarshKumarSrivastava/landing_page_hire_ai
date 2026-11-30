@@ -25,6 +25,7 @@ export default function Footer() {
           <Link href={ROUTES.CANDIDATES} className={styles.link}>Candidates</Link>
           <Link href={ROUTES.RECRUITERS} className={styles.link}>Recruiters</Link>
           <Link href={ROUTES.HOW_IT_WORKS} className={styles.link}>How It Works</Link>
+          <Link href={ROUTES.FAQ} className={styles.link}>FAQ</Link>
           <Link href={ROUTES.PRIVACY} className={styles.link}>Privacy</Link>
           <Link href={ROUTES.TERMS} className={styles.link}>Terms</Link>
           <Link href={ROUTES.CONTACT} className={styles.link}>Contact</Link>

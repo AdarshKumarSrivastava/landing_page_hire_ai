@@ -4,6 +4,7 @@ export const ROUTES = {
   CANDIDATES: "#candidates",
   RECRUITERS: "#recruiters",
   HOW_IT_WORKS: "#how-it-works",
+  FAQ: "#faq",
   LOGIN: "/login",
   REGISTER: "/register",
   DASHBOARD: "/dashboard",
