@@ -1,15 +1,21 @@
-.navbar {
+.header {
   position: fixed;
   top: var(--space-md);
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.navbar {
+  pointer-events: auto;
+  margin: 0 auto;
   width: calc(100% - var(--space-lg));
   max-width: 1200px;
-  z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 100px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -51,7 +57,7 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 860px) {
   .links {
     display: flex;
     gap: 2rem;
@@ -86,11 +92,26 @@
   transform-origin: left;
 }
 
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .cta {
+  display: none;
   padding: 0.6rem 1.25rem;
   border-radius: 100px;
   font-weight: 500;
   transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (min-width: 600px) {
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .cta:hover {
@@ -105,4 +126,116 @@
 .themeTeal .cta {
   background-color: var(--hf-cream);
   color: var(--hf-teal);
+}
+
+/* Mobile Menu Toggle Button */
+.menuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: inherit;
+  transition: background-color 0.2s ease;
+}
+
+@media (min-width: 860px) {
+  .menuToggle {
+    display: none;
+  }
+}
+
+.themeCream .menuToggle:hover {
+  background-color: rgba(17, 75, 83, 0.08);
+}
+
+.themeTeal .menuToggle:hover {
+  background-color: rgba(244, 240, 230, 0.12);
+}
+
+/* Mobile Drawer Overlay */
+.mobileDrawer {
+  pointer-events: auto;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: calc(100% - var(--space-lg));
+  max-width: 1200px;
+  border-radius: 20px;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.drawerOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.drawerCream {
+  background-color: rgba(244, 240, 230, 0.95);
+  border: 1px solid rgba(17, 75, 83, 0.15);
+  box-shadow: 0 12px 36px rgba(17, 75, 83, 0.12);
+}
+
+.drawerTeal {
+  background-color: rgba(17, 75, 83, 0.95);
+  border: 1px solid rgba(244, 240, 230, 0.15);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobileLink {
+  font-size: var(--text-ui);
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.drawerCream .mobileLink {
+  color: var(--hf-teal);
+}
+
+.drawerTeal .mobileLink {
+  color: var(--hf-cream);
+}
+
+.mobileLink:hover {
+  opacity: 0.7;
+}
+
+.mobileCta {
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  text-align: center;
+  border-radius: 100px;
+  font-weight: 600;
+  display: block;
+}
+
+.drawerCream .mobileCta {
+  background-color: var(--hf-teal);
+  color: var(--hf-cream);
+}
+
+.drawerTeal .mobileCta {
+  background-color: var(--hf-cream);
+  color: var(--hf-teal);
+}
+
+@media (min-width: 860px) {
+  .mobileDrawer {
+    display: none;
+  }
 }
