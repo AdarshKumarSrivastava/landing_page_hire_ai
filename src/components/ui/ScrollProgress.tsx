@@ -2,18 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { useLenis } from "lenis/react";
 import clsx from "clsx";
 import styles from "./ScrollProgress.module.css";
 
 export default function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      
+
       if (docHeight > 0) {
         const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
         setScrollProgress(progress);
@@ -29,10 +31,14 @@ export default function ScrollProgress() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
   };
 
   // SVG circular progress parameters
