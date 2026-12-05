@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEarlyAccess } from "@/components/providers/EarlyAccessProvider";
 import styles from "./OpportunitiesSection.module.css";
 import clsx from "clsx";
 
@@ -34,6 +35,7 @@ export default function OpportunitiesSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const { openModal } = useEarlyAccess();
 
   useGSAP(() => {
     if (!sectionRef.current || !stackRef.current) return;
@@ -124,7 +126,13 @@ export default function OpportunitiesSection() {
         </div>
 
         <div className={styles.ctaArea}>
-          <button className={styles.exploreBtn}>Explore Opportunities</button>
+          <button
+            type="button"
+            className={styles.exploreBtn}
+            onClick={() => openModal("candidate", "Curated Role Matching")}
+          >
+            Explore Opportunities
+          </button>
         </div>
 
       </div>

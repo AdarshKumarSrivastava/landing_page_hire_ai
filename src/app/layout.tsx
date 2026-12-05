@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import EarlyAccessProvider from "@/components/providers/EarlyAccessProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import "./globals.css";
@@ -120,9 +121,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScrollProvider>
-          <CustomCursor />
-          {children}
-          <ScrollProgress />
+          <EarlyAccessProvider>
+            <CustomCursor />
+            {children}
+            <ScrollProgress />
+          </EarlyAccessProvider>
         </SmoothScrollProvider>
       </body>
     </html>

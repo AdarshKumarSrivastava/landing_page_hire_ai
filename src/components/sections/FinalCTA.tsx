@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ROUTES } from "@/lib/routes";
+import { useEarlyAccess } from "@/components/providers/EarlyAccessProvider";
 import styles from "./FinalCTA.module.css";
 import clsx from "clsx";
 
@@ -15,6 +14,7 @@ export default function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
+  const { openModal } = useEarlyAccess();
 
   useGSAP(() => {
     if (!sectionRef.current || !contentRef.current || !bgRef.current) return;
@@ -60,12 +60,20 @@ export default function FinalCTA() {
         </p>
         
         <div className={styles.actions}>
-          <Link href={ROUTES.OPPORTUNITIES} className={styles.primaryBtn}>
+          <button
+            type="button"
+            className={styles.primaryBtn}
+            onClick={() => openModal("candidate")}
+          >
             Explore Opportunities
-          </Link>
-          <Link href={ROUTES.RECRUITERS} className={styles.secondaryBtn}>
+          </button>
+          <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={() => openModal("recruiter")}
+          >
             For Recruiters
-          </Link>
+          </button>
         </div>
       </div>
     </section>
