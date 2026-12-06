@@ -1,0 +1,84 @@
+.legalPage {
+  min-height: 100vh;
+  background-color: var(--hf-cream);
+  color: var(--hf-teal);
+  padding: 5rem 0 6rem;
+}
+
+.inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--hf-teal);
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  border: 1px solid var(--hf-border);
+  background-color: var(--hf-white);
+  margin-bottom: 2.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.backLink:hover {
+  transform: translateX(-2px);
+  border-color: var(--hf-teal);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+  margin-bottom: 1rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--hf-signal);
+}
+
+.title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.updated {
+  font-size: var(--text-label);
+  color: var(--hf-muted);
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--hf-border);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.section h2 {
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  color: var(--hf-teal);
+}
+
+.section p {
+  font-size: var(--text-ui);
+  line-height: 1.7;
+  color: var(--hf-muted);
+}
