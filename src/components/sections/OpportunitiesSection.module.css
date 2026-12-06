@@ -53,12 +53,20 @@
   flex-direction: column;
   justify-content: space-between;
   will-change: transform, opacity;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(17, 75, 83, 0.35);
+  box-shadow: 0 24px 48px rgba(17, 75, 83, 0.12);
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 1rem;
   margin-bottom: var(--space-md);
 }
 
@@ -83,6 +91,15 @@
   font-size: var(--text-ui);
   font-family: var(--font-geist-sans);
   color: var(--hf-teal);
+  flex-wrap: wrap;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .tags {
@@ -100,6 +117,24 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background-color: var(--hf-white);
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hf-teal);
+  white-space: nowrap;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.card:hover .cardAction {
+  transform: translate(2px, -2px);
+  color: var(--hf-teal-dark);
 }
 
 .ctaArea {

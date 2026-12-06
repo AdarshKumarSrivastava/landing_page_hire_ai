@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,20 +16,20 @@ const opportunities = [
     title: "Principal Frontend Engineer",
     team: "AI Platform",
     meta: ["Remote", "$180k - $220k"],
-    tags: ["Leadership", "React", "Systems", "Product"]
+    tags: ["Leadership", "React", "Systems", "Product"],
   },
   {
     title: "Senior Product Designer",
     team: "Candidate Experience",
     meta: ["New York / Hybrid", "$150k - $190k"],
-    tags: ["Figma", "UX Strategy", "Prototyping", "Design Systems"]
+    tags: ["Figma", "UX Strategy", "Prototyping", "Design Systems"],
   },
   {
     title: "Machine Learning Engineer",
     team: "Matching Intelligence",
     meta: ["Remote", "$170k - $210k"],
-    tags: ["Python", "PyTorch", "NLP", "Data Pipeline"]
-  }
+    tags: ["Python", "PyTorch", "NLP", "Data Pipeline"],
+  },
 ];
 
 export default function OpportunitiesSection() {
@@ -47,7 +48,7 @@ export default function OpportunitiesSection() {
         y: i * 30, // Each card sits slightly lower
         scale: 1 - i * 0.05, // Each card is slightly smaller
         zIndex: opportunities.length - i,
-        opacity: 1 - i * 0.2
+        opacity: 1 - i * 0.2,
       });
     });
 
@@ -57,7 +58,7 @@ export default function OpportunitiesSection() {
         start: "top top",
         end: "bottom bottom",
         scrub: 1,
-      }
+      },
     });
 
     // Animate each card (except the last one which just arrives at the front)
@@ -72,7 +73,7 @@ export default function OpportunitiesSection() {
         opacity: 0,
         scale: 1.05,
         duration: 1,
-        ease: "power2.inOut"
+        ease: "power2.inOut",
       }, `stage${i}`);
 
       // Move next cards up in the stack
@@ -82,17 +83,19 @@ export default function OpportunitiesSection() {
           scale: 1 - nextIndex * 0.05,
           opacity: 1 - nextIndex * 0.2,
           duration: 1,
-          ease: "power2.inOut"
+          ease: "power2.inOut",
         }, `stage${i}`);
       });
     });
-
   }, { scope: sectionRef });
+
+  const handleCardSelect = (title: string, team: string) => {
+    openModal("candidate", `${title} — ${team}`);
+  };
 
   return (
     <section ref={sectionRef} className={styles.opportunitiesSection} id="opportunities">
       <div className={styles.stickyContainer}>
-        
         <div className={styles.header}>
           <h2 className={clsx(styles.headline, "font-editorial")}>
             THE RIGHT ROLE FEELS DIFFERENT.
@@ -101,10 +104,20 @@ export default function OpportunitiesSection() {
 
         <div ref={stackRef} className={styles.stackArea}>
           {opportunities.map((opp, i) => (
-            <div 
-              key={i} 
+            <div
+              key={opp.title}
               className={styles.card}
               ref={(el) => { cardsRef.current[i] = el; }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Request introduction for ${opp.title} on ${opp.team}`}
+              onClick={() => handleCardSelect(opp.title, opp.team)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleCardSelect(opp.title, opp.team);
+                }
+              }}
             >
               <div className={styles.cardHeader}>
                 <div>
@@ -115,11 +128,16 @@ export default function OpportunitiesSection() {
                   {opp.meta.map((m, j) => <span key={j}>{m}</span>)}
                 </div>
               </div>
-              
-              <div className={styles.tags}>
-                {opp.tags.map((tag, j) => (
-                  <span key={j} className={styles.tag}>{tag}</span>
-                ))}
+
+              <div className={styles.cardFooter}>
+                <div className={styles.tags}>
+                  {opp.tags.map((tag, j) => (
+                    <span key={j} className={styles.tag}>{tag}</span>
+                  ))}
+                </div>
+                <span className={styles.cardAction}>
+                  Request Intro <ArrowUpRight size={15} />
+                </span>
               </div>
             </div>
           ))}
@@ -134,7 +152,6 @@ export default function OpportunitiesSection() {
             Explore Opportunities
           </button>
         </div>
-
       </div>
     </section>
   );
