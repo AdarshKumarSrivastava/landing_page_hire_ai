@@ -26,41 +26,49 @@ export default function RecruiterSection() {
   useGSAP(() => {
     if (!sectionRef.current || !boardRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-        end: "center center",
-        scrub: 1,
-      }
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 60%",
+          end: "center center",
+          scrub: 1,
+        },
+      });
+
+      // 1. Board tilts up
+      tl.from(boardRef.current, {
+        rotateX: 20,
+        rotateY: 20,
+        y: 100,
+        opacity: 0,
+        duration: 1.5,
+        ease: "power2.out",
+      });
+
+      // 2. Light up stages one by one
+      tl.to(pillsRef.current, {
+        className: `+=${styles.active}`, // Adds active class
+        stagger: 0.1,
+        duration: 0.5,
+      }, "-=0.5");
+
+      // 3. Reveal candidate rows
+      tl.to(rowsRef.current, {
+        y: 0,
+        opacity: 1,
+        stagger: 0.2,
+        duration: 0.8,
+        ease: "back.out(1.5)",
+      }, "-=0.2");
     });
 
-    // 1. Board tilts up
-    tl.from(boardRef.current, {
-      rotateX: 20,
-      rotateY: 20,
-      y: 100,
-      opacity: 0,
-      duration: 1.5,
-      ease: "power2.out"
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      pillsRef.current.forEach((pill) => pill?.classList.add(styles.active));
+      gsap.set(rowsRef.current, { y: 0, opacity: 1 });
     });
-
-    // 2. Light up stages one by one
-    tl.to(pillsRef.current, {
-      className: `+=${styles.active}`, // Adds active class
-      stagger: 0.1,
-      duration: 0.5
-    }, "-=0.5");
-
-    // 3. Reveal candidate rows
-    tl.to(rowsRef.current, {
-      y: 0,
-      opacity: 1,
-      stagger: 0.2,
-      duration: 0.8,
-      ease: "back.out(1.5)"
-    }, "-=0.2");
-
   }, { scope: sectionRef });
 
   return (

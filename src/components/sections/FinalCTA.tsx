@@ -19,28 +19,36 @@ export default function FinalCTA() {
   useGSAP(() => {
     if (!sectionRef.current || !contentRef.current || !bgRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-      }
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 60%",
+        },
+      });
+
+      tl.to(bgRef.current, {
+        scale: 1,
+        opacity: 0.15,
+        duration: 2,
+        ease: "power2.out",
+      }, 0);
+
+      tl.to(contentRef.current!.children, {
+        y: 0,
+        opacity: 1,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power2.out",
+      }, 0.2);
     });
 
-    tl.to(bgRef.current, {
-      scale: 1,
-      opacity: 0.15,
-      duration: 2,
-      ease: "power2.out"
-    }, 0);
-
-    tl.to(contentRef.current.children, {
-      y: 0,
-      opacity: 1,
-      stagger: 0.2,
-      duration: 1,
-      ease: "power2.out"
-    }, 0.2);
-
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(bgRef.current, { scale: 1, opacity: 0.15 });
+      gsap.set(contentRef.current!.children, { y: 0, opacity: 1 });
+    });
   }, { scope: sectionRef });
 
   return (

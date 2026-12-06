@@ -24,52 +24,58 @@ export default function ProblemSection() {
   useGSAP(() => {
     if (!sectionRef.current || !textRef.current || !fragmentsRef.current) return;
 
-    // We want the text to appear as we scroll into the section
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-        end: "center center",
-        scrub: 0.5,
-      }
-    });
-
-    // Animate text reveal
-    tl.to(textRef.current.children, {
-      y: 0,
-      opacity: 1,
-      stagger: 0.2,
-      ease: "power2.out",
-      duration: 1
-    });
-
-    // Setup fragments for parallax/convergence
     const fragments = gsap.utils.toArray<HTMLElement>(fragmentsRef.current.children);
-    
-    // Initially fade them in
-    gsap.to(fragments, {
-      opacity: 1,
-      stagger: 0.05,
-      duration: 1,
-      ease: "power1.inOut",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-      }
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // We want the text to appear as we scroll into the section
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 60%",
+          end: "center center",
+          scrub: 0.5,
+        },
+      });
+
+      // Animate text reveal
+      tl.to(textRef.current!.children, {
+        y: 0,
+        opacity: 1,
+        stagger: 0.2,
+        ease: "power2.out",
+        duration: 1,
+      });
+
+      // Initially fade them in
+      gsap.to(fragments, {
+        opacity: 1,
+        stagger: 0.05,
+        duration: 1,
+        ease: "power1.inOut",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      });
+
+      // Convergence parallax effect
+      gsap.to(fragments, {
+        x: () => (Math.random() - 0.5) * -100, // Move slightly towards center
+        y: () => (Math.random() - 0.5) * -100,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
     });
 
-    // Convergence parallax effect
-    gsap.to(fragments, {
-      x: () => (Math.random() - 0.5) * -100, // Move slightly towards center
-      y: () => (Math.random() - 0.5) * -100,
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1,
-      }
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(textRef.current!.children, { opacity: 1, y: 0 });
+      gsap.set(fragments, { opacity: 0.7 });
     });
-
   }, { scope: sectionRef });
 
   return (

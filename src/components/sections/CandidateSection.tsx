@@ -26,33 +26,35 @@ export default function CandidateSection() {
   useGSAP(() => {
     if (!sectionRef.current || !visualRef.current) return;
 
-    // Animate the nodes floating slightly
-    const nodes = gsap.utils.toArray<HTMLElement>(`.${styles.signalNode}`);
-    
-    nodes.forEach((node, i) => {
-      gsap.to(node, {
-        y: "random(-15, 15)",
-        x: "random(-15, 15)",
-        duration: "random(2, 4)",
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: i * 0.2
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Animate the nodes floating slightly
+      const nodes = gsap.utils.toArray<HTMLElement>(`.${styles.signalNode}`);
+
+      nodes.forEach((node, i) => {
+        gsap.to(node, {
+          y: "random(-15, 15)",
+          x: "random(-15, 15)",
+          duration: "random(2, 4)",
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: i * 0.2,
+        });
+      });
+
+      // Animate the entire visual appearing on scroll
+      gsap.from(visualRef.current, {
+        opacity: 0,
+        y: 50,
+        duration: 1.5,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+        },
       });
     });
-
-    // Animate the entire visual appearing on scroll
-    gsap.from(visualRef.current, {
-      opacity: 0,
-      y: 50,
-      duration: 1.5,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 70%",
-      }
-    });
-
   }, { scope: sectionRef });
 
   return (

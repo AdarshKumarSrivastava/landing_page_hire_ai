@@ -21,38 +21,40 @@ export default function Hero() {
   useGSAP(() => {
     if (!heroRef.current || !textRef.current || !imageRef.current || !wrapperRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      // Image expands
+      tl.to(wrapperRef.current, {
+        scale: 1.05,
+        borderTopLeftRadius: 0,
+        borderBottomLeftRadius: 0,
+        ease: "none",
+      }, 0);
+
+      // Text compresses/fades slightly
+      tl.to(textRef.current, {
+        y: 100,
+        opacity: 0.5,
+        scale: 0.95,
+        transformOrigin: "left center",
+        ease: "none",
+      }, 0);
+
+      // Parallax effect on the image itself
+      tl.to(imageRef.current, {
+        y: 50,
+        ease: "none",
+      }, 0);
     });
-
-    // Image expands
-    tl.to(wrapperRef.current, {
-      scale: 1.05,
-      borderTopLeftRadius: 0,
-      borderBottomLeftRadius: 0,
-      ease: "none",
-    }, 0);
-
-    // Text compresses/fades slightly
-    tl.to(textRef.current, {
-      y: 100,
-      opacity: 0.5,
-      scale: 0.95,
-      transformOrigin: "left center",
-      ease: "none",
-    }, 0);
-    
-    // Parallax effect on the image itself
-    tl.to(imageRef.current, {
-      y: 50,
-      ease: "none",
-    }, 0);
-
   }, { scope: heroRef });
 
   return (
