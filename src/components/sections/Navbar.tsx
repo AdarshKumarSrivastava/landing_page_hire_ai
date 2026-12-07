@@ -3,27 +3,40 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Navbar.module.css";
 import clsx from "clsx";
 
+const NAV_ITEMS = [
+  { href: ROUTES.OPPORTUNITIES, id: "opportunities", label: "Opportunities" },
+  { href: ROUTES.CANDIDATES, id: "candidates", label: "For Candidates" },
+  { href: ROUTES.RECRUITERS, id: "recruiters", label: "For Recruiters" },
+  { href: ROUTES.HOW_IT_WORKS, id: "how-it-works", label: "How It Works" },
+] as const;
+
 export default function Navbar() {
   const [theme, setTheme] = useState<"cream" | "teal">("cream");
+  const [activeSection, setActiveSection] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
-    // Simple observer to detect dark-themed sections
+    // Detect dark-themed sections and track currently visible section
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const isDark = entry.target.classList.contains("theme-dark");
             setTheme(isDark ? "teal" : "cream");
+            if (entry.target.id) {
+              setActiveSection(entry.target.id);
+            }
           }
         });
       },
       {
-        rootMargin: "-10% 0px -90% 0px", // Detect what's near the top
+        rootMargin: "-15% 0px -80% 0px",
       }
     );
 
@@ -46,34 +59,58 @@ export default function Navbar() {
 
   const closeMenu = () => setMobileMenuOpen(false);
 
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    closeMenu();
+    if (href.startsWith("#") && lenis) {
+      e.preventDefault();
+      lenis.scrollTo(href, { duration: 1.2 });
+    }
+  };
+
   return (
     <header className={styles.header}>
-      <nav 
+      <nav
         className={clsx(styles.navbar, theme === "cream" ? styles.themeCream : styles.themeTeal)}
         aria-label="Main Navigation"
       >
-        <Link href={ROUTES.HOME} className={styles.logo} onClick={closeMenu}>
+        <Link
+          href={ROUTES.HOME}
+          className={styles.logo}
+          onClick={(e) => {
+            closeMenu();
+            if (lenis && window.location.pathname === "/") {
+              e.preventDefault();
+              lenis.scrollTo(0, { duration: 1.1 });
+            }
+          }}
+        >
           HireFlow AI <span className={styles.logoDot} />
         </Link>
 
         {/* Desktop Links */}
         <div className={styles.links}>
-          <Link href={ROUTES.OPPORTUNITIES} className={styles.link}>
-            Opportunities
-          </Link>
-          <Link href={ROUTES.CANDIDATES} className={styles.link}>
-            For Candidates
-          </Link>
-          <Link href={ROUTES.RECRUITERS} className={styles.link}>
-            For Recruiters
-          </Link>
-          <Link href={ROUTES.HOW_IT_WORKS} className={styles.link}>
-            How It Works
-          </Link>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={clsx(styles.link, isActive && styles.linkActive)}
+                aria-current={isActive ? "location" : undefined}
+                onClick={(e) => handleAnchorClick(e, item.href)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className={styles.navActions}>
-          <Link href={ROUTES.OPPORTUNITIES} className={styles.cta}>
+          <Link
+            href={ROUTES.OPPORTUNITIES}
+            className={styles.cta}
+            onClick={(e) => handleAnchorClick(e, ROUTES.OPPORTUNITIES)}
+          >
             Explore Opportunities
           </Link>
 
@@ -91,7 +128,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Drawer */}
-      <div 
+      <div
         className={clsx(
           styles.mobileDrawer,
           theme === "cream" ? styles.drawerCream : styles.drawerTeal,
@@ -100,19 +137,27 @@ export default function Navbar() {
         aria-hidden={!mobileMenuOpen}
       >
         <div className={styles.mobileLinks}>
-          <Link href={ROUTES.OPPORTUNITIES} className={styles.mobileLink} onClick={closeMenu}>
-            Opportunities
-          </Link>
-          <Link href={ROUTES.CANDIDATES} className={styles.mobileLink} onClick={closeMenu}>
-            For Candidates
-          </Link>
-          <Link href={ROUTES.RECRUITERS} className={styles.mobileLink} onClick={closeMenu}>
-            For Recruiters
-          </Link>
-          <Link href={ROUTES.HOW_IT_WORKS} className={styles.mobileLink} onClick={closeMenu}>
-            How It Works
-          </Link>
-          <Link href={ROUTES.OPPORTUNITIES} className={styles.mobileCta} onClick={closeMenu}>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                className={clsx(styles.mobileLink, isActive && styles.mobileLinkActive)}
+                aria-current={isActive ? "location" : undefined}
+                onClick={(e) => handleAnchorClick(e, item.href)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link
+            href={ROUTES.OPPORTUNITIES}
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            className={styles.mobileCta}
+            onClick={(e) => handleAnchorClick(e, ROUTES.OPPORTUNITIES)}
+          >
             Explore Opportunities
           </Link>
         </div>
