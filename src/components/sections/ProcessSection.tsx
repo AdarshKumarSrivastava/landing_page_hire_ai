@@ -26,47 +26,52 @@ export default function ProcessSection() {
   useGSAP(() => {
     if (!sectionRef.current || !trackRef.current || !progressRef.current) return;
 
-    // The total amount to scroll horizontally is the width of the track minus the viewport width
-    const getScrollAmount = () => -(trackRef.current!.scrollWidth - window.innerWidth);
+    const mm = gsap.matchMedia();
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: () => `+=${trackRef.current!.scrollWidth}`,
-        scrub: 1,
-        pin: true,
-      }
-    });
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // The total amount to scroll horizontally is the width of the track minus the viewport width
+      const getScrollAmount = () => -(trackRef.current!.scrollWidth - window.innerWidth);
 
-    // Translate the track left
-    tl.to(trackRef.current, {
-      x: getScrollAmount,
-      ease: "none",
-    }, 0);
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: () => `+=${trackRef.current!.scrollWidth}`,
+          scrub: 1,
+          pin: true,
+        },
+      });
 
-    // Expand the progress line
-    tl.to(progressRef.current, {
-      width: () => trackRef.current!.scrollWidth,
-      ease: "none",
-    }, 0);
+      // Translate the track left
+      tl.to(trackRef.current, {
+        x: getScrollAmount,
+        ease: "none",
+      }, 0);
 
-    // Light up steps based on their horizontal position relative to viewport center
-    stepsRef.current.forEach((step) => {
-      if (!step) return;
+      // Expand the progress line
+      tl.to(progressRef.current, {
+        width: () => trackRef.current!.scrollWidth,
+        ease: "none",
+      }, 0);
 
-      // We use a scrollTrigger on the track's movement to toggle classes
-      // We calculate when the progress line hits the dot.
-      // But a simpler approach is using GSAP's containerAnimation
-      ScrollTrigger.create({
-        trigger: step,
-        containerAnimation: tl,
-        start: "left center", // when left of step hits center of viewport
-        onEnter: () => step.classList.add(styles.active),
-        onLeaveBack: () => step.classList.remove(styles.active),
+      // Light up steps based on their horizontal position relative to viewport center
+      stepsRef.current.forEach((step) => {
+        if (!step) return;
+
+        ScrollTrigger.create({
+          trigger: step,
+          containerAnimation: tl,
+          start: "left center", // when left of step hits center of viewport
+          onEnter: () => step.classList.add(styles.active),
+          onLeaveBack: () => step.classList.remove(styles.active),
+        });
       });
     });
 
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      stepsRef.current.forEach((step) => step?.classList.add(styles.active));
+      gsap.set(progressRef.current, { width: "100%" });
+    });
   }, { scope: sectionRef });
 
   return (

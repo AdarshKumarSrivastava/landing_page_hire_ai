@@ -22,28 +22,44 @@ export default function IntelligenceSection() {
   useGSAP(() => {
     if (!sectionRef.current || !gridRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-        end: "center center",
-        scrub: 1,
-      }
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 60%",
+          end: "center center",
+          scrub: 1,
+        },
+      });
+
+      // Light up the signal path
+      signalPath.forEach((index, i) => {
+        const dot = gridRef.current?.children[index];
+        if (dot) {
+          tl.to(dot, {
+            backgroundColor: "var(--hf-signal)",
+            scale: 1.5,
+            boxShadow: "0 0 10px rgba(242, 140, 125, 0.5)",
+            duration: 0.5,
+          }, i * 0.2);
+        }
+      });
     });
 
-    // Light up the signal path
-    signalPath.forEach((index, i) => {
-      const dot = gridRef.current?.children[index];
-      if (dot) {
-        tl.to(dot, {
-          backgroundColor: "var(--hf-signal)",
-          scale: 1.5,
-          boxShadow: "0 0 10px rgba(242, 140, 125, 0.5)",
-          duration: 0.5,
-        }, i * 0.2);
-      }
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      signalPath.forEach((index) => {
+        const dot = gridRef.current?.children[index];
+        if (dot) {
+          gsap.set(dot, {
+            backgroundColor: "var(--hf-signal)",
+            scale: 1.4,
+            boxShadow: "0 0 10px rgba(242, 140, 125, 0.5)",
+          });
+        }
+      });
     });
-
   }, { scope: sectionRef });
 
   return (

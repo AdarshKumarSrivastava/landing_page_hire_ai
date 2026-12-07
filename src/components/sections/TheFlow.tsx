@@ -46,31 +46,39 @@ export default function TheFlow() {
   useGSAP(() => {
     if (!sectionRef.current || !progressRef.current) return;
 
-    // Line drawing animation
-    gsap.to(progressRef.current, {
-      height: "100%",
-      ease: "none",
-      scrollTrigger: {
-        trigger: trackRef.current,
-        start: "top center",
-        end: "bottom center",
-        scrub: true,
-      }
-    });
+    const mm = gsap.matchMedia();
 
-    // Light up each stage as the line passes it
-    stagesRef.current.forEach((stage) => {
-      if (!stage) return;
-      
-      ScrollTrigger.create({
-        trigger: stage,
-        start: "top center+=100", // When stage reaches near center
-        end: "bottom top",
-        onEnter: () => stage.classList.add(styles.active),
-        onLeaveBack: () => stage.classList.remove(styles.active),
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Line drawing animation
+      gsap.to(progressRef.current, {
+        height: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: trackRef.current,
+          start: "top center",
+          end: "bottom center",
+          scrub: true,
+        },
+      });
+
+      // Light up each stage as the line passes it
+      stagesRef.current.forEach((stage) => {
+        if (!stage) return;
+
+        ScrollTrigger.create({
+          trigger: stage,
+          start: "top center+=100", // When stage reaches near center
+          end: "bottom top",
+          onEnter: () => stage.classList.add(styles.active),
+          onLeaveBack: () => stage.classList.remove(styles.active),
+        });
       });
     });
 
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(progressRef.current, { height: "100%" });
+      stagesRef.current.forEach((stage) => stage?.classList.add(styles.active));
+    });
   }, { scope: sectionRef });
 
   return (

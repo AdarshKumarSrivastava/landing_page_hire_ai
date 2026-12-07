@@ -22,18 +22,20 @@ export default function TrustSection() {
   useGSAP(() => {
     if (!sectionRef.current || !listRef.current) return;
 
-    gsap.from(listRef.current.children, {
-      y: 30,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 1,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-      }
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(listRef.current!.children, {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      });
     });
-
   }, { scope: sectionRef });
 
   return (

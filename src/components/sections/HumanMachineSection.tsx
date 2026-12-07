@@ -18,34 +18,36 @@ export default function HumanMachineSection() {
   useGSAP(() => {
     if (!sectionRef.current || !leftRef.current || !rightRef.current || !centerRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-      }
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      });
+
+      tl.from(leftRef.current, {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out",
+      }, 0);
+
+      tl.from(rightRef.current, {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out",
+      }, 0);
+
+      tl.from(centerRef.current, {
+        scale: 0.5,
+        opacity: 0,
+        duration: 0.8,
+        ease: "back.out(1.5)",
+      }, 0.5);
     });
-
-    tl.from(leftRef.current, {
-      x: -50,
-      opacity: 0,
-      duration: 1,
-      ease: "power2.out"
-    }, 0);
-
-    tl.from(rightRef.current, {
-      x: 50,
-      opacity: 0,
-      duration: 1,
-      ease: "power2.out"
-    }, 0);
-
-    tl.from(centerRef.current, {
-      scale: 0.5,
-      opacity: 0,
-      duration: 0.8,
-      ease: "back.out(1.5)"
-    }, 0.5);
-
   }, { scope: sectionRef });
 
   return (
