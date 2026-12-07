@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLenis } from "lenis/react";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Hero.module.css";
 import clsx from "clsx";
@@ -17,6 +18,7 @@ export default function Hero() {
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
 
   useGSAP(() => {
     if (!heroRef.current || !textRef.current || !imageRef.current || !wrapperRef.current) return;
@@ -80,10 +82,28 @@ export default function Hero() {
           </p>
           
           <div className={styles.actions}>
-            <Link href={ROUTES.OPPORTUNITIES} className={styles.primaryBtn}>
+            <Link
+              href={ROUTES.OPPORTUNITIES}
+              className={styles.primaryBtn}
+              onClick={(e) => {
+                if (lenis) {
+                  e.preventDefault();
+                  lenis.scrollTo(ROUTES.OPPORTUNITIES, { duration: 1.2 });
+                }
+              }}
+            >
               Find Your Next Move
             </Link>
-            <Link href={ROUTES.HOW_IT_WORKS} className={styles.secondaryBtn}>
+            <Link
+              href={ROUTES.HOW_IT_WORKS}
+              className={styles.secondaryBtn}
+              onClick={(e) => {
+                if (lenis) {
+                  e.preventDefault();
+                  lenis.scrollTo(ROUTES.HOW_IT_WORKS, { duration: 1.2 });
+                }
+              }}
+            >
               See How It Works
             </Link>
           </div>
