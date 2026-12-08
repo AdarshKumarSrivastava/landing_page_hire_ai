@@ -118,3 +118,41 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .processSection {
+    height: auto;
+    padding: var(--space-xl) 0;
+  }
+
+  .stickyContainer {
+    position: relative;
+    height: auto;
+    width: 100%;
+    display: block;
+    padding: 0 5vw;
+  }
+
+  .header {
+    position: static;
+    margin-bottom: var(--space-lg);
+  }
+
+  .timelineLine,
+  .timelineProgress {
+    display: none;
+  }
+
+  .horizontalTrack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    height: auto;
+    padding: 0;
+  }
+
+  .step {
+    width: 100%;
+    margin-right: 0;
+  }
+}
