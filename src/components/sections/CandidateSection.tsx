@@ -118,10 +118,11 @@ export default function CandidateSection() {
 
           {/* Editorial Overlapping Image */}
           <div className={styles.overlapImage}>
-            <Image 
+            <Image
               src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop"
               alt="Candidate Context"
               fill
+              sizes="(max-width: 1024px) 220px, 250px"
             />
           </div>
         </div>

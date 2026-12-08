@@ -85,9 +85,10 @@
   overflow: visible;
 }
 
-.svgLines path {
+.svgLines path,
+.svgLines line {
   stroke: var(--hf-border);
-  stroke-width: 1;
+  stroke-width: 1.5;
   fill: none;
   stroke-dasharray: 4;
 }
