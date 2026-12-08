@@ -4,20 +4,28 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEarlyAccess, type EarlyAccessRole } from "@/components/providers/EarlyAccessProvider";
 import styles from "./TrustSection.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const audiences = [
-  "CANDIDATES",
-  "RECRUITERS",
-  "HIRING TEAMS",
-  "STAFFING ORGANIZATIONS"
+interface AudienceOption {
+  label: string;
+  role: EarlyAccessRole;
+  context: string;
+}
+
+const audiences: AudienceOption[] = [
+  { label: "CANDIDATES", role: "candidate", context: "Candidate Early Access" },
+  { label: "RECRUITERS", role: "recruiter", context: "Recruiter Workflow Access" },
+  { label: "HIRING TEAMS", role: "recruiter", context: "Hiring Team Workspace" },
+  { label: "STAFFING ORGANIZATIONS", role: "recruiter", context: "Staffing Partner Access" },
 ];
 
 export default function TrustSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const { openModal } = useEarlyAccess();
 
   useGSAP(() => {
     if (!sectionRef.current || !listRef.current) return;
@@ -43,10 +51,15 @@ export default function TrustSection() {
       <div className="container">
         <div className={styles.label}>BUILT FOR:</div>
         <div ref={listRef} className={styles.audienceList}>
-          {audiences.map((audience, i) => (
-            <div key={i} className={styles.audienceItem}>
-              {audience}
-            </div>
+          {audiences.map((audience) => (
+            <button
+              key={audience.label}
+              type="button"
+              className={styles.audienceItem}
+              onClick={() => openModal(audience.role, audience.context)}
+            >
+              {audience.label}
+            </button>
           ))}
         </div>
       </div>
