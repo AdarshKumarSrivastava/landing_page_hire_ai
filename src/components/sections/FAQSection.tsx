@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import clsx from "clsx";
+import { useEarlyAccess } from "@/components/providers/EarlyAccessProvider";
 import styles from "./FAQSection.module.css";
 
 interface FAQItem {
@@ -40,9 +41,31 @@ const FAQS: FAQItem[] = [
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { openModal } = useEarlyAccess();
 
   const toggleItem = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const lastIndex = FAQS.length - 1;
+    let nextIndex: number | null = null;
+
+    if (e.key === "ArrowDown") {
+      nextIndex = index === lastIndex ? 0 : index + 1;
+    } else if (e.key === "ArrowUp") {
+      nextIndex = index === 0 ? lastIndex : index - 1;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = lastIndex;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      triggerRefs.current[nextIndex]?.focus();
+    }
   };
 
   return (
@@ -68,17 +91,21 @@ export default function FAQSection() {
             const headerId = `faq-header-${index}`;
 
             return (
-              <div 
-                key={index} 
+              <div
+                key={item.question}
                 className={clsx(styles.item, isOpen && styles.itemOpen)}
               >
                 <button
+                  ref={(el) => {
+                    triggerRefs.current[index] = el;
+                  }}
                   type="button"
                   id={headerId}
                   className={styles.trigger}
                   aria-expanded={isOpen}
                   aria-controls={contentId}
                   onClick={() => toggleItem(index)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
                 >
                   <span className={styles.question}>{item.question}</span>
                   <span className={clsx(styles.iconWrapper, isOpen && styles.iconRotated)}>
@@ -99,6 +126,17 @@ export default function FAQSection() {
               </div>
             );
           })}
+        </div>
+
+        <div className={styles.footerPrompt}>
+          <span className={styles.promptText}>Still have questions?</span>
+          <button
+            type="button"
+            className={styles.promptLink}
+            onClick={() => openModal("recruiter", "General Question & Demo")}
+          >
+            Talk to our team
+          </button>
         </div>
       </div>
     </section>

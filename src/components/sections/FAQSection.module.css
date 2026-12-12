@@ -130,3 +130,29 @@
   line-height: 1.65;
   color: var(--hf-muted);
 }
+
+.footerPrompt {
+  margin-top: var(--space-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: var(--text-label);
+}
+
+.promptText {
+  color: var(--hf-muted);
+}
+
+.promptLink {
+  color: var(--hf-teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.promptLink:hover {
+  opacity: 0.75;
+}
