@@ -4,6 +4,7 @@ import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import EarlyAccessProvider from "@/components/providers/EarlyAccessProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import { FAQS } from "@/lib/faqs";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -99,6 +100,18 @@ const jsonLd = {
         priceCurrency: "USD",
       },
       description: "Intelligent hiring platform matching top engineering and product talent with leading companies.",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hireflow.ai/#faq",
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };
