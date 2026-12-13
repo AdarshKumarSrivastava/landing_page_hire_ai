@@ -66,11 +66,34 @@
 }
 
 .link {
+  position: relative;
+  padding: 0.25rem 0;
+  font-size: inherit;
   transition: color 0.3s ease;
 }
 
-.link:hover {
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--hf-signal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.link:hover,
+.link:focus-visible {
   color: var(--hf-cream);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .meta {
