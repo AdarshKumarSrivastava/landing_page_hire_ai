@@ -41,50 +41,61 @@ export default function OpportunitiesSection() {
   useGSAP(() => {
     if (!sectionRef.current || !stackRef.current) return;
 
-    // Set initial states for cards in the stack
-    cardsRef.current.forEach((card, i) => {
-      if (!card) return;
-      gsap.set(card, {
-        y: i * 30, // Each card sits slightly lower
-        scale: 1 - i * 0.05, // Each card is slightly smaller
-        zIndex: opportunities.length - i,
-        opacity: 1 - i * 0.2,
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Set initial states for cards in the stack
+      cardsRef.current.forEach((card, i) => {
+        if (!card) return;
+        gsap.set(card, {
+          y: i * 30, // Each card sits slightly lower
+          scale: 1 - i * 0.05, // Each card is slightly smaller
+          zIndex: opportunities.length - i,
+          opacity: 1 - i * 0.2,
+        });
       });
-    });
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1,
-      },
-    });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+        },
+      });
 
-    // Animate each card (except the last one which just arrives at the front)
-    opportunities.forEach((_, i) => {
-      if (i === opportunities.length - 1) return;
+      // Animate each card (except the last one which just arrives at the front)
+      opportunities.forEach((_, i) => {
+        if (i === opportunities.length - 1) return;
 
-      const currentCard = cardsRef.current[i];
-      const nextCards = cardsRef.current.slice(i + 1);
+        const currentCard = cardsRef.current[i];
+        const nextCards = cardsRef.current.slice(i + 1);
 
-      tl.to(currentCard, {
-        y: -100,
-        opacity: 0,
-        scale: 1.05,
-        duration: 1,
-        ease: "power2.inOut",
-      }, `stage${i}`);
-
-      // Move next cards up in the stack
-      nextCards.forEach((card, nextIndex) => {
-        tl.to(card, {
-          y: nextIndex * 30,
-          scale: 1 - nextIndex * 0.05,
-          opacity: 1 - nextIndex * 0.2,
+        tl.to(currentCard, {
+          y: -100,
+          opacity: 0,
+          scale: 1.05,
           duration: 1,
           ease: "power2.inOut",
         }, `stage${i}`);
+
+        // Move next cards up in the stack
+        nextCards.forEach((card, nextIndex) => {
+          tl.to(card, {
+            y: nextIndex * 30,
+            scale: 1 - nextIndex * 0.05,
+            opacity: 1 - nextIndex * 0.2,
+            duration: 1,
+            ease: "power2.inOut",
+          }, `stage${i}`);
+        });
+      });
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      cardsRef.current.forEach((card) => {
+        if (!card) return;
+        gsap.set(card, { y: 0, scale: 1, opacity: 1 });
       });
     });
   }, { scope: sectionRef });
