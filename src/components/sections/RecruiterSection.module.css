@@ -109,6 +109,8 @@
 }
 
 .candidateRow {
+  width: 100%;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -118,6 +120,18 @@
   background-color: var(--hf-white);
   opacity: 0; /* JS will animate */
   transform: translateY(20px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.candidateRow:hover,
+.candidateRow:focus-visible {
+  border-color: rgba(17, 75, 83, 0.35);
+  background-color: rgba(244, 240, 230, 0.35);
+  box-shadow: 0 8px 20px rgba(17, 75, 83, 0.08);
+}
+
+.candidateText {
+  text-align: left;
 }
 
 .candidateInfo {

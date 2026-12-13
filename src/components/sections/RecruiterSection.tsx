@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEarlyAccess } from "@/components/providers/EarlyAccessProvider";
 import styles from "./RecruiterSection.module.css";
 import clsx from "clsx";
 
@@ -20,8 +21,9 @@ const candidates = [
 export default function RecruiterSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
-  const rowsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const rowsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const pillsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const { openModal } = useEarlyAccess();
 
   useGSAP(() => {
     if (!sectionRef.current || !boardRef.current) return;
@@ -110,14 +112,16 @@ export default function RecruiterSection() {
 
             <div className={styles.candidateList}>
               {candidates.map((cand, i) => (
-                <div 
-                  key={i} 
+                <button
+                  key={cand.name}
+                  type="button"
                   className={styles.candidateRow}
                   ref={(el) => { rowsRef.current[i] = el; }}
+                  onClick={() => openModal("recruiter", `Pipeline Signal: ${cand.name} (${cand.role})`)}
                 >
                   <div className={styles.candidateInfo}>
                     <div className={styles.avatar}>{cand.initials}</div>
-                    <div>
+                    <div className={styles.candidateText}>
                       <div className={styles.name}>{cand.name}</div>
                       <div className={styles.role}>{cand.role}</div>
                     </div>
@@ -126,7 +130,7 @@ export default function RecruiterSection() {
                     <span className={styles.scoreDot} />
                     {cand.score}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
