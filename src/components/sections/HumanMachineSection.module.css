@@ -96,3 +96,19 @@
   background-color: var(--hf-signal);
   border-radius: 50%;
 }
+
+@media (max-width: 767px) {
+  .splitArea {
+    min-height: auto;
+  }
+
+  .side {
+    min-height: 240px;
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .centerLogo {
+    padding: 0.75rem 1.4rem;
+    font-size: var(--text-label);
+  }
+}

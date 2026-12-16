@@ -171,3 +171,21 @@
   font-size: var(--text-label);
   font-weight: 500;
 }
+
+@media (max-width: 640px) {
+  .visualArea {
+    min-height: 460px;
+  }
+
+  .overlapImage {
+    width: 170px;
+    height: 210px;
+    right: 0;
+    bottom: -10px;
+  }
+
+  .signalNode {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.65rem;
+  }
+}
