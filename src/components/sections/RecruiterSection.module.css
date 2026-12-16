@@ -79,6 +79,11 @@
   margin-bottom: 2rem;
   overflow-x: auto;
   padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.workflowStages::-webkit-scrollbar {
+  display: none;
 }
 
 .stagePill {
@@ -176,4 +181,10 @@
   height: 8px;
   border-radius: 50%;
   background-color: var(--hf-signal);
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .uiBoard {
+    transform: none;
+  }
 }
